@@ -13,7 +13,7 @@ Here is a picture of the settings page:\
 
 # Notes
 - This clones the entire command, so whatever you put in the rest of the settings (e.g. `JVM Arguments`) should be reflected as well.
-- If you go into the generated file and change the `--username` flag you can log into offline servers as whoever you want lol (I have not tested this, please verify)
+- If you go into the generated file and change the `--username` flag you can log into offline servers as whatever name you want lol (I have not tested this, please verify), you may need to edit the `--uuid` flag as well which you can find in e.g. `https://mcuuid.net/`. I have no idea what will happen if you don't, but I think it still thinks you're the original player just with a new name, so the saves will be of your original player.
 - If your perferred Java is not being used in the generated file, change the first word in the file from `java` to whatever the path of your perferred Java is
 - This also does not touch the internet at all, so the authentication may expire if you run this a long time after generating it. It should not affect singleplayer but multiplayer will break
 - The generated file will treat whatever directory it is in as the working directory, so things like log files will get put this file is. Everything else seems to work fine from my testings

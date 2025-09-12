@@ -17,4 +17,4 @@ Here is a picture of the settings page:\
 - If your perferred Java is not being used in the generated file, change the first word in the file from `java` to whatever the path of your perferred Java is
 
 # Modification Instructions
-Just change the generated file name from `copied.bat` to whatever your OS equivalent is
+Just change the generated file name from `copied.bat` to whatever your OS equivalent is. If you want to use it for non-Java stuff, change line 15.

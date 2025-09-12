@@ -5,7 +5,7 @@ Takes the command that is used to run the program and write it into a file
 I wanted to be able to run Minecraft without having to go through the launcher or any of the slow steps involved, so all this does is clones whatever Minecraft uses to run the game and output it into a file I can run separately
 
 # Usage
-For Minecraft, set the `Java Executable` field to this program and run the game as normal. A new file should be generated (I called it `copied.bat`) in the `Game Directory` (default should be the `.minecraft` folder) which you can move it to wherever and when you want to launch the game, run the generated file.
+For Minecraft, set the `Java Executable` field to this program and run the game as normal. A new file should be generated (I called it `copied.bat`) in the `Game Directory` (default should be the `.minecraft` folder) which you can name it whatever and move it wherever and when you want to launch the game, run the generated file.
 
 
 Here is a picture of the settings page:\
@@ -16,6 +16,7 @@ Here is a picture of the settings page:\
 - If you go into the generated file and change the `--username` flag you can log into offline servers as whoever you want lol (I have not tested this, please verify)
 - If your perferred Java is not being used in the generated file, change the first word in the file from `java` to whatever the path of your perferred Java is
 - This also does not touch the internet at all, so the authentication may expire if you run this a long time after generating it. It should not affect singleplayer but multiplayer will break
+- The generated file will treat whatever directory it is in as the working directory, so things like log files will get put this file is. Everything else seems to work fine from my testings
 
 # Modification Instructions
 Just change the generated file name from `copied.bat` to whatever your OS equivalent is. If you want to use it for non-Java stuff, change line 15.

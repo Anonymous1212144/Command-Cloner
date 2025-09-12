@@ -1,2 +1,20 @@
 # Command-Cloner
 Takes the command that is used to run the program and write it into a file
+
+# Motivation
+I wanted to be able to run Minecraft without having to go through the launcher or any of the slow steps involved, so all this does is clones whatever Minecraft uses to run the game and output it into a file I can run separately
+
+# Usage
+For Minecraft, set the `Java Executable` field to this program and run the game as normal. A new file should be generated (I called it `copied.bat`) in the `Game Directory` (default should be the `.minecraft` folder) which you can move it to wherever and when you want to launch the game, run the generated file.
+
+
+Here is a picture of the settings page:\
+![Settings](settings.png)
+
+# Notes
+- This clones the entire command, so whatever you put in the rest of the settings (e.g. `JVM Arguments`) should be reflected as well.
+- If you go into the generated file and change the `--username` flag you can log into offline servers as whoever you want lol (I have not tested this, please verify)
+- If your perferred Java is not being used in the generated file, change the first word in the file from `java` to whatever the path of your perferred Java is
+
+# Modification Instructions
+Just change the generated file name from `copied.bat` to whatever your OS equivalent is

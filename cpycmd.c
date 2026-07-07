@@ -1,52 +1,60 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-int main(int argc, char *argv[])
+void handle_error(const char *prompt)
 {
-    char *command = NULL;
+    perror(prompt);
+    getchar();
+    exit(EXIT_FAILURE);
+}
 
-    size_t cmd_len = 0;
-    size_t seen = 0;
+int main(const int argc, const char *const *const argv)
+{
+    if (argc <= 0)
+        return 0;
 
-    for (int i = 0; i < argc; ++i)
+    size_t *const index = (size_t *const)malloc((argc + 1) * sizeof(size_t));
+    if (!index)
+        handle_error("Error allocating memory");
+
+    size_t total_length = 0;
+    const size_t *const end = index + argc;
     {
-        char *str = argv[i];
-        if (!i)
-            str = "java";
-
-        while (1)
+        size_t *restrict index_ptr = index;
+        const char *const *restrict argv_ptr = argv;
+        do
         {
-            if (seen == cmd_len)
-            {
-                if (i == argc && !*str)
-                    break;
-                if (!cmd_len)
-                    cmd_len++;
-                else if (!(cmd_len <<= 1))
-                    cmd_len--;
-                command = realloc(command, cmd_len);
-                if (!command)
-                {
-                    perror("Error storing command");
-                    exit(1);
-                }
-            }
-            if (!*str)
-            {
-                command[seen++] = ' ';
-                break;
-            }
-            command[seen++] = *(str++);
-        }
+            *index_ptr++ = total_length;
+            total_length += strlen(*argv_ptr++) + 1;
+
+        } while (index_ptr != end);
+        *index_ptr = total_length;
     }
 
-    FILE *file = fopen("copied.bat", "w");
-    if (!file)
+    char *const output = (char *)malloc(total_length);
+    if (!output)
+        handle_error("Error allocating memory");
+
     {
-        perror("Error opening file");
-        return 1;
+        const size_t *restrict index_ptr = index;
+        const char *const *restrict argv_ptr = argv;
+        do
+        {
+            const size_t i0 = *index_ptr++;
+            const size_t i1 = *index_ptr;
+            memcpy(output + i0, *argv_ptr++, i1 - i0 - 1);
+            *(output + i1 - 1) = ' ';
+        } while (end != index_ptr);
     }
-    fwrite(command, 1, seen - 1, file);
+
+    FILE *file = fopen("output.txt", "w");
+    if (!file)
+        handle_error("Error opening file");
+    fwrite(output, 1, total_length - 1, file);
     fclose(file);
+
+    free(index);
+    free(output);
     return 0;
 }
